@@ -13,11 +13,13 @@ public class DragAndDropSteps {
         this.page = new DragAndDropPage();
     }
 
-    public int getColumnAY() {
-        return driver.findElement(page.columnA).getLocation().getY();
+    public int getColumnAY(String columnName) {
+        if (columnName.equals("A")) {
+            return driver.findElement(page.columnA).getLocation().getY();
+        } else if (columnName.equals("B")) {
+            return driver.findElement(page.columnB).getLocation().getY();
+        }
+        return 0;
     }
 
-    public int getColumnBY() {
-        return driver.findElement(page.columnB).getLocation().getY();
-    }
 }

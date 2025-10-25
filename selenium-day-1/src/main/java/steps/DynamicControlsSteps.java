@@ -17,13 +17,17 @@ public class DynamicControlsSteps {
         this.page = new DynamicControlsPage();
     }
 
-    public void clickEnableButton() {
+    public DynamicControlsSteps clickEnableButton() {
+
         driver.findElement(page.buttonEnable).click();
+        return this;
     }
 
-    public void waitForMessage(int seconds) {
+    public DynamicControlsSteps waitForMessage(int seconds) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(seconds));
         wait.until(ExpectedConditions.visibilityOfElementLocated(page.textToAssert));
+
+        return this;
     }
 
     public String getMessageText() {
@@ -41,13 +45,13 @@ public class DynamicControlsSteps {
         return driver.findElement(page.buttonEnable).getText();
     }
 
-    public void typeInInput(String text)
-    {
+    public DynamicControlsSteps typeInInput(String text) {
         driver.findElement(page.inputToCheck).sendKeys(text);
+        return this;
     }
 
-    public void clearInput() {
-
+    public DynamicControlsSteps clearInput() {
         driver.findElement(page.inputToCheck).clear();
+        return this;
     }
 }
