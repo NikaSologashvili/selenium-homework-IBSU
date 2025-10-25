@@ -1,44 +1,40 @@
 package tests;
 
 import base.BaseTest;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
+import steps.DragAndDropSteps;
+import steps.DynamicControlsSteps;
 
 public class CommandsTest extends BaseTest {
 
-    public static final String URL_TO_HEROKUAPP = "http://the-internet.herokuapp.com/dynamic_controls";
-    public final By buttonEnable = By.xpath("//form[@id='input-example']/button");
-    public final By inputToCheck = By.xpath("//form[@id='input-example']/input");
-    public final By textToAssert = By.id("message");
+    private static final String URL_DYNAMIC_CONTROLS = "http://the-internet.herokuapp.com/dynamic_controls";
+    private static final String URL_DRAG_DROP = "http://the-internet.herokuapp.com/drag_and_drop";
 
     @Test
     public void herokuAppButtonsAndInputs() {
-        driver.navigate().to(URL_TO_HEROKUAPP);
+        driver.navigate().to(URL_DYNAMIC_CONTROLS);
+        DynamicControlsSteps steps = new DynamicControlsSteps(driver);
 
-        driver.findElement(buttonEnable).click();
+        steps.clickEnableButton();
+        steps.waitForMessage(10);
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.visibilityOfElementLocated(textToAssert));
-        Assert.assertEquals(driver.findElement(textToAssert).getText(), "It's enabled!");
-        boolean isEnabled = driver.findElement(inputToCheck).isEnabled();
+        Assert.assertEquals(steps.getMessageText(), "It's enabled!");
+        Assert.assertTrue(steps.isInputEnabled());
+        Assert.assertEquals(steps.getButtonText(), "Disable");
 
-        System.out.println("Input enabled: " + isEnabled);
-        System.out.println("შეყვანის ველი გააქტიურდა და ტექსტი ჩანს");
-
-        String text = driver.findElement(buttonEnable).getText();
-        System.out.println("text: " + text);
-        Assert.assertEquals(text, "Disable");
-        System.out.println("ღილაკის ტექსტი წარმატებით შეიცვალა");
-
-        driver.findElement(inputToCheck).sendKeys("Bootcamp");
-        driver.findElement(inputToCheck).clear();
-
+        steps.typeInInput("Bootcamp");
+        steps.clearInput();
     }
 
+    @Test
+    public void coordinatesTest() {
+        driver.navigate().to(URL_DRAG_DROP);
+        DragAndDropSteps steps = new DragAndDropSteps(driver);
 
+        int yA = steps.getColumnAY();
+        int yB = steps.getColumnBY();
+
+        Assert.assertEquals(yA, yB, "Not Equal");
+    }
 }
