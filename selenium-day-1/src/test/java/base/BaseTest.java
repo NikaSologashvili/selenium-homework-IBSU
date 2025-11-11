@@ -27,9 +27,14 @@ public class BaseTest {
         switch (browserName.toLowerCase()) {
             case "chrome" -> {
                 WebDriverManager.chromedriver().setup();
-
                 ChromeOptions options = new ChromeOptions();
-                options.addArguments("--headless=new");
+
+                options.addArguments("--no-first-run");
+                options.addArguments("--new-window");
+                options.addArguments("--disable-notifications");
+                options.addArguments("--disable-infobars");
+                options.addArguments("--start-maximized");
+
                 return new ChromeDriver(options);
             }
             case "firefox" -> {
